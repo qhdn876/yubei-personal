@@ -118,30 +118,12 @@ python main.py --status     # 查看配置状态
 4. **发布频率**：默认每视频间隔120秒，避免触发平台限流，可根据账号情况调整
 5. **磁盘空间**：下载和去重会占用磁盘，建议配置 `publisher.delete_after_publish: true` 发布后自动清理
 
-## 云电脑环境恢复
 
-云电脑环境会定期清理Python包和浏览器，环境被清理后运行：
-
-```bash
-# 一键恢复环境 (安装依赖 + 下载浏览器 + 创建目录)
-bash setup.sh
-
-# 然后正常运行
-cd src
-python main.py --once
-```
-
-`setup.sh` 会自动完成：
-1. 检查Python环境
-2. 安装 `requirements.txt` 中的依赖
-3. 下载Playwright Chromium浏览器
-4. 创建 videos/、logs/、data/、browser_data/ 目录
-5. 检查配置文件（从 `config/settings.example.yaml` 复制）
 
 ## 配置文件说明
 
-- `config/settings.yaml` - 真实配置（含Cookie，**不提交到GitHub**，已在.gitignore中排除）
-- `config/settings.example.yaml` - 配置示例（提交到GitHub，用于环境恢复）
+- `config/settings.yaml` - 真实配置（含Cookie）
+- `config/settings.example.yaml` - 配置示例（用于环境恢复）
 
 首次克隆仓库后：
 ```bash
